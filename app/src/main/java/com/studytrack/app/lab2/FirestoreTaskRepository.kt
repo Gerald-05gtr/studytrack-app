@@ -44,17 +44,22 @@ class FirestoreTaskRepository(
             "categoryName" to input.categoryName,
             "deadline" to Timestamp(input.deadlineMillis / 1000, 0),
             "priority" to input.priority, "completed" to false,
+            "status" to "pending",
+            "rejectReason" to "",
             "createdAt" to FieldValue.serverTimestamp(),
             "updatedAt" to FieldValue.serverTimestamp()
         )).await()
     }
     override suspend fun update(id: String, input: TaskInput) {
         // Never rewrite ownerId or createdAt.
+        // Edited tasks are checked again by the server.
         tasks.document(id).update(mapOf(
             "title" to input.title.trim(), "description" to input.description.trim(),
             "categoryId" to input.categoryId, "categoryName" to input.categoryName,
             "deadline" to Timestamp(input.deadlineMillis / 1000, 0),
             "priority" to input.priority,
+            "status" to "pending",
+            "rejectReason" to "",
             "updatedAt" to FieldValue.serverTimestamp()
         )).await()
     }

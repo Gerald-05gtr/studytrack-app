@@ -150,6 +150,27 @@ private fun TaskList(repo: TaskRepository, onLogout: () -> Unit, onAdd: () -> Un
                             modifier = Modifier.clickable { onEdit(item.id) })
                         Text("${item.categoryName} · Due ${displayDate(item.deadline?.toDate()?.time ?: 0)}")
                         Text(item.description, maxLines = 2)
+
+                        val statusColor = when (item.status) {
+                            "confirmed" -> androidx.compose.ui.graphics.Color(0xFF2E7D32)
+                            "rejected" -> MaterialTheme.colorScheme.error
+                            else -> MaterialTheme.colorScheme.onSurface
+                        }
+
+                        Text(
+                            text = "Status: " + item.status.replaceFirstChar {
+                                it.uppercase()
+                            },
+                            color = statusColor,
+                            style = MaterialTheme.typography.labelLarge
+                        )
+
+                        if (item.status == "rejected") {
+                            Text(
+                                text = item.rejectReason,
+                                color = MaterialTheme.colorScheme.error
+                            )
+                        }
                         Row {
                             TextButton(onClick = { vm.complete(item) }) { Text(if (item.completed) "Reopen" else "Done") }
                             TextButton(onClick = { onEdit(item.id) }) { Text("Edit") }
