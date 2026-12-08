@@ -45,4 +45,4 @@ stateDiagram-v2
 
 Deleting confirmed tasks frees daily capacity.
 Duplicate detection depends on retained records.
-Concurrency and daily-limit tests remain outstanding.
+Concurrency and daily-limit integration tests passed successfully.

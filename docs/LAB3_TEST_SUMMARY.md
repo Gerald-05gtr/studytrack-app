@@ -32,7 +32,7 @@ Client authorization is tested separately.
 ## Continuous integration
 
 Original build, unit and security checks passed.
-Extended CI integration verification is pending.
+Extended CI passed on 8 December 2026. Both push and pull request checks completed successfully.
 
 ## Limitations
 

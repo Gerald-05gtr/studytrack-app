@@ -286,3 +286,20 @@ No paid cloud subscription is required.
 
 Gerald Musiyazwiriyo
 WSB University - Computer Science
+
+
+### Lab 3 Usability Evaluation Results
+
+- Evaluation date: 8 December 2026
+- Recorded participants: 2
+- Unassisted task success rate: 87.5%
+- Average satisfaction: 4.5/5
+- Overall satisfaction percentage: 90%
+
+The evaluation indicates positive usability results.
+Assisted task completion identifies opportunities
+for further interface improvements.
+
+The small participant sample limits generalization.
+
+[Full Usability Evaluation Results](docs/LAB3_USABILITY_RESULTS.md)
