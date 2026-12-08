@@ -69,6 +69,20 @@ jobs:
             --project demo-studytrack-lab3-rules \
             "node security-tests/tests/lab3.test.cjs"
 
+      - name: Run business logic integration tests
+        run: |
+          firebase emulators:exec \
+            --project demo-studytrack-lab3 \
+            --only auth,firestore,functions \
+            "npm --prefix functions run seed && npm --prefix functions run integration"
+
+      - name: Upload integration test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: business-logic-integration-results
+          path: docs/LAB3_INTEGRATION_RESULTS.md
+
       - name: Upload unit test reports
         if: always()
         uses: actions/upload-artifact@v4

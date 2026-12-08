@@ -254,7 +254,8 @@ and Firebase.
 |---|---:|---:|
 | Kotlin Unit Tests | 21 | 0 |
 | Firestore Security Tests | 11 | 0 |
-| Total | 32 | 0 |
+| Business Logic Integration Tests | 7 | 0 |
+| Total | 39 | 0 |
 
 GitHub Actions run 3 succeeded on 8 December 2026.
 
@@ -264,6 +265,7 @@ GitHub Actions run 3 succeeded on 8 December 2026.
 - [Installation Guide](docs/LAB3_SETUP.md)
 - [System Architecture](docs/LAB3_ARCHITECTURE.md)
 - [Security Results](docs/LAB3_SECURITY_RESULTS.md)
+- [Integration Results](docs/LAB3_INTEGRATION_RESULTS.md)
 - [Usability Evaluation](docs/LAB3_USABILITY.md)
 - [Retrospective](docs/LAB3_RETROSPECTIVE.md)
 
