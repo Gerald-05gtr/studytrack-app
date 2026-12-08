@@ -35,6 +35,13 @@ class AuthRepository(
     ) {
         auth.createUserWithEmailAndPassword(email, password)
             .addOnCompleteListener { task ->
+                if (!task.isSuccessful) {
+                    android.util.Log.e(
+                        "StudyTrackAuth",
+                        "Authentication failed",
+                        task.exception
+                    )
+                }
                 onResult(task.isSuccessful)
             }
     }
@@ -46,6 +53,13 @@ class AuthRepository(
     ) {
         auth.signInWithEmailAndPassword(email, password)
             .addOnCompleteListener { task ->
+                if (!task.isSuccessful) {
+                    android.util.Log.e(
+                        "StudyTrackAuth",
+                        "Authentication failed",
+                        task.exception
+                    )
+                }
                 onResult(task.isSuccessful)
             }
     }

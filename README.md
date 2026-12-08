@@ -227,3 +227,79 @@ The real run output and rule SHA-256 are saved in [`docs/R8_RESULTS.md`](docs/R8
 ### Lab 2 evidence and GitHub process
 
 Screenshots must be taken from the working Android emulator and Firebase Console. Evidence covers list/realtime behavior, create/edit (including timestamps), delete confirmation, E1/E3/E7 extensions, and user isolation. GitHub Sprint 2 issues, individual extension issues, reviewed pull requests, `Retro – Lab 2`, `Lab 2 – submission`, instructor assignment and the final `lab2` tag must be completed and linked in the submission issue. Do not mark these GitHub process items complete until verified.
+
+
+## Lab 3 - Final Project
+
+StudyTrack is an Android student task management
+application developed using Kotlin, Jetpack Compose
+and Firebase.
+
+### Implemented Features
+
+- Firebase Authentication
+- Cloud Firestore task management
+- User-specific data isolation
+- Server-side task validation
+- Pending, Confirmed and Rejected statuses
+- Duplicate task detection
+- Rejection explanations
+- Search and task statistics
+- Automated security testing
+- Continuous integration
+
+### Verified Testing Results
+
+| Test Suite | Passed | Failed |
+|---|---:|---:|
+| Kotlin Unit Tests | 21 | 0 |
+| Firestore Security Tests | 11 | 0 |
+| Business Logic Integration Tests | 7 | 0 |
+| Total | 39 | 0 |
+
+GitHub Actions run 3 succeeded on 8 December 2026.
+
+### Lab 3 Documentation
+
+- [Sprint Planning](docs/LAB3_SPRINT.md)
+- [Installation Guide](docs/LAB3_SETUP.md)
+- [System Architecture](docs/LAB3_ARCHITECTURE.md)
+- [Security Results](docs/LAB3_SECURITY_RESULTS.md)
+- [Integration Results](docs/LAB3_INTEGRATION_RESULTS.md)
+- [Usability Evaluation](docs/LAB3_USABILITY.md)
+- [Retrospective](docs/LAB3_RETROSPECTIVE.md)
+
+### Project Management
+
+[StudyTrack Sprint 3](https://github.com/users/Gerald-05gtr/projects/3/views/1)
+
+### Continuous Integration
+
+[GitHub Actions](https://github.com/Gerald-05gtr/studytrack-app/actions)
+
+### Development Environment
+
+Lab 3 uses Firebase Emulator Suite.
+No paid cloud subscription is required.
+
+### Developer
+
+Gerald Musiyazwiriyo
+WSB University - Computer Science
+
+
+### Lab 3 Usability Evaluation Results
+
+- Evaluation date: 8 December 2026
+- Recorded participants: 2
+- Unassisted task success rate: 87.5%
+- Average satisfaction: 4.5/5
+- Overall satisfaction percentage: 90%
+
+The evaluation indicates positive usability results.
+Assisted task completion identifies opportunities
+for further interface improvements.
+
+The small participant sample limits generalization.
+
+[Full Usability Evaluation Results](docs/LAB3_USABILITY_RESULTS.md)

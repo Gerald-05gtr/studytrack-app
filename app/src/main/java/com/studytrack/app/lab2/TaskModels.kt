@@ -14,7 +14,9 @@ data class CloudTask(
     val priority: Int = 1,
     val completed: Boolean = false,
     val createdAt: Timestamp? = null,
-    val updatedAt: Timestamp? = null
+    val updatedAt: Timestamp? = null,
+    val status: String = "pending",
+    val rejectReason: String = ""
 )
 data class TaskCategory(val id: String = "", val name: String = "", val sortOrder: Int = 0)
 data class TaskInput(
