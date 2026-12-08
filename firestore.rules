@@ -4,8 +4,8 @@ service cloud.firestore {
     function signedIn() { return request.auth != null; }
     function own(d) { return signedIn() && d.ownerId == request.auth.uid; }
     function valid(d) {
-      return d.keys().hasAll(['ownerId','title','description','categoryId','categoryName','deadline','priority','completed','createdAt','updatedAt'])
-        && d.keys().hasOnly(['ownerId','title','description','categoryId','categoryName','deadline','priority','completed','createdAt','updatedAt'])
+      return d.keys().hasAll(['ownerId','title','description','categoryId','categoryName','deadline','priority','completed','createdAt','updatedAt','status','rejectReason'])
+        && d.keys().hasOnly(['ownerId','title','description','categoryId','categoryName','deadline','priority','completed','createdAt','updatedAt','status','rejectReason'])
         && d.ownerId is string && d.ownerId.size() > 0
         && d.title is string && d.title.size() >= 3 && d.title.size() <= 100
         && d.description is string && d.description.size() <= 200
@@ -14,10 +14,32 @@ service cloud.firestore {
         && d.deadline is timestamp
         && d.priority is int && d.priority >= 1 && d.priority <= 3
         && d.completed is bool
+        && d.status in ["pending", "confirmed", "rejected"]
+        && d.rejectReason is string
+        && d.rejectReason.size() <= 300
         && d.createdAt is timestamp && d.updatedAt is timestamp
         && (d.priority != 3 || d.description.size() >= 10)
         && exists(/databases/$(database)/documents/categories/$(d.categoryId))
         && get(/databases/$(database)/documents/categories/$(d.categoryId)).data.name == d.categoryName;
+    }
+
+    function validWorkflow() {
+      let before = resource.data;
+      let after = request.resource.data;
+      let changed = after.diff(before).affectedKeys();
+
+      return (
+        (
+          after.status == before.status
+          && after.rejectReason == before.rejectReason
+          && !changed.hasAny(["title"])
+        )
+        ||
+        (
+          after.status == "pending"
+          && after.rejectReason == ""
+        )
+      );
     }
     match /tasks/{taskId} {
       allow read, delete: if own(resource.data);
@@ -25,12 +47,15 @@ service cloud.firestore {
         && valid(request.resource.data)
         && request.resource.data.createdAt == request.time
         && request.resource.data.updatedAt == request.time
-        && request.resource.data.completed == false;
+        && request.resource.data.completed == false
+        && request.resource.data.status == "pending"
+        && request.resource.data.rejectReason == "";
       allow update: if own(resource.data) && own(request.resource.data)
         && request.resource.data.ownerId == resource.data.ownerId
         && request.resource.data.createdAt == resource.data.createdAt
         && request.resource.data.updatedAt == request.time
-        && valid(request.resource.data);
+        && valid(request.resource.data)
+        && validWorkflow();
     }
     match /categories/{categoryId} {
       allow read: if signedIn();
